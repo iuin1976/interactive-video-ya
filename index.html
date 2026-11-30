@@ -1,1 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивное видео</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        
+        .video-container {
+            position: relative;
+            width: 90%;
+            max-width: 800px;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .video-container > video {
+            width: 100%;
+            display: block;
+            aspect-ratio: 16 / 9;
+            background: #000;
+        }
 
+        /* Блок с кнопками слева */
+        .buttons-group {
+            position: absolute;
+            top: 50%;
+            left: 5%;
+            transform: translateY(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Текстовые кнопки */
+        .overlay-btn {
+            padding: 12px 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #333;
+            border: 2px solid rgba(0,0,0,0.5);
+            border-radius: 8px; /* Слегка скругленные углы */
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            text-align: left;
+            width: 220px; /* Ширина, чтобы влезали длинные названия */
+        }
+
+        .overlay-btn:hover {
+            background-color: #fff;
+            transform: scale(1.05);
+            border-color: #fff;
+        }
+
+        /* Адаптация для мобильных телефонов */
+        @media (max-width: 600px) {
+            .buttons-group {
+                gap: 8px;
+                left: 3%;
+            }
+            .overlay-btn {
+                padding: 8px 12px;
+                font-size: 12px;
+                width: 150px; /* На телефонах делаем кнопки уже */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="video-container">
+        <!-- Главный плеер. По умолчанию загружаем первое видео (Галина Галочкина) -->
+        <video id="main-video" controls autoplay loop>
+            <source src="https://disk.yandex.ru/i/8VzazrHy78eoGw?download=1" type="video/mp4">
+            Ваш браузер не поддерживает видео.
+        </video>
+        
+        <!-- Кнопки выбора видео -->
+        <div class="buttons-group">
+            <button class="overlay-btn" onclick="changeVideo('https://disk.yandex.ru/i/8VzazrHy78eoGw?download=1')">
+                Галина Галочкина
+            </button>
+            <button class="overlay-btn" onclick="changeVideo('https://disk.yandex.ru/i/bTnbrX5fjQLCvQ?download=1')">
+                Кубок Защитников
+            </button>
+            <button class="overlay-btn" onclick="changeVideo('https://disk.yandex.ru/i/pGz0-kvNDTzKNw?download=1')">
+                Мир на ощупь
+            </button>
+            <button class="overlay-btn" onclick="changeVideo('https://disk.yandex.ru/i/N3Ekwbar3j33Dg?download=1')">
+                Сода
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Функция для переключения основного видео
+        function changeVideo(videoUrl) {
+            const videoPlayer = document.getElementById('main-video');
+            videoPlayer.src = videoUrl;
+            videoPlayer.load(); // Перезагружаем плеер с новым источником
+            videoPlayer.play(); // Запускаем воспроизведение
+        }
+    </script>
+
+</body>
+</html>
